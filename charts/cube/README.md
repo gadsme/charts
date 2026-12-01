@@ -628,6 +628,10 @@ cubestore:
 | `api.serviceAccount.automountServiceAccountToken` | Automount service account token for the server service account                                                      | `true`  |
 | `api.serviceAccount.annotations`                  | Annotations for service account. Evaluated as a template. Only used if create is true.                              | `{}`    |
 | `api.apiCount`                                    | Number of api instances to deploy                                                                                   | `1`     |
+| `api.strategy`                                    | Deployment strategy, e.g. `RollingUpdate` with `maxSurge` and `maxUnavailable`                                      | `{}`    |
+| `api.minReadySeconds`                             | Seconds a new pod must be ready before the rollout continues                                                        | `0`     |
+| `api.terminationGracePeriodSeconds`               | Seconds Kubernetes waits for the pod to stop before killing it                                                      | `nil`   |
+| `api.lifecycle`                                   | Container lifecycle hooks, e.g. a `preStop` sleep                                                                   | `{}`    |
 | `api.affinity`                                    | Affinity for pod assignment                                                                                         | `{}`    |
 | `api.spreadConstraints`                           | Topology spread constraint for pod assignment                                                                       | `[]`    |
 | `api.resources`                                   | Define resources requests and limits for single Pods                                                                | `{}`    |
