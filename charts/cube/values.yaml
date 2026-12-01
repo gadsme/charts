@@ -999,6 +999,23 @@ api:
 
   apiCount: 1
 
+  ## Deployment strategy, e.g. one pod at a time with maxSurge 1 and maxUnavailable 0
+  ## ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy
+  ##
+  strategy: {}
+
+  ## Seconds a new pod must be ready before the rollout continues
+  ##
+  minReadySeconds: 0
+
+  ## Seconds Kubernetes waits after the preStop hook and SIGTERM before killing the pod
+  ##
+  terminationGracePeriodSeconds: null
+
+  ## Container lifecycle hooks, e.g. a preStop sleep so load balancers stop sending traffic first
+  ##
+  lifecycle: {}
+
   ## Affinity for pod assignment
   ## ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity
   ##
